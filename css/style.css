@@ -1,0 +1,170 @@
+:root {
+    --primario: #08522E;
+    --secondario: #FCC603;
+    --text:#010905;
+    --sfondo-1:#F3FCF7;
+    --sfondo-2:#E2EEE8;
+    --bianco:#fff;
+
+    --space-xs:8px;
+    --space-sm: 16px;
+    --space-md:32px;
+    --space-lg:64px;
+    --space-xl:128px;
+    --space-2xl:192px;
+
+    --font-base: 'Rowan', serif;
+    --font-title: 'General Sans', sans-serif;
+
+    --font-size-base: 21px;
+    --font-size-lg:28px;
+    --font-size-xl:36px;
+}
+
+
+html {
+		box-sizing: border-box; /* il comportamento di default è content-box, con border-box, larghezza e altezza includono anche il padding e i bordi, rendendo più intutivo il calcolo delle dimensioni */
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-size-base);
+    background-color: var(--sfondo-1);
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol {
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-title);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.contenitore {
+	max-width: 1100px; /* o quello che volete */
+	margin: 0 auto; /* per centrare quel contenitore nella pagina */
+}
+
+header {
+    background-color: var(--primario);
+    position: fixed;
+    z-index: 1;
+    width: 100%;
+    font-family: var(--font-title);
+}
+
+header div {
+     display: flex;
+    justify-content: space-between;
+    padding: var(--space-md);
+}
+
+header a {
+    color: var(--bianco);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+header p {
+    font-weight: bold;
+}
+
+header nav ul {
+    display: flex;
+    gap:var(--space-md);
+    list-style: none;
+
+}
+
+.hero {
+    position: relative;
+    padding-top: 80px;
+}
+
+.hero_txt {
+    position: absolute;
+    top:0%;
+    left: 0%;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1,9,5,0.4);
+    justify-content: center;
+    align-items: center;
+    color: var(--bianco);
+}
+
+.hero_img img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.card {
+    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+footer {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    text-align: center;
+    background-color: var(--sfondo-2);
+}
+
+.card_img {
+    position: relative;
+}
+
+.card_img img {
+    width: 100%;
+}
+
+.card_text {
+    background-color: var(--bianco);
+    padding: var(--space-md) var(--space-sm);
+}
+
+.card_text h2 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.card_text p {
+    font-family: var(--font-title);
+}
+
+.content {
+    padding: 0 var(--space-md);
+}
+
+.tipologia {
+    background-color: var(--secondario);
+    padding: var(--space-xs);
+    position: absolute;
+    top: 0;
+    right:0;
+    font-family: var(--font-title);
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+@media (max-width:600px) /* o la misura che volete */  {
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    header div {
+        flex-direction: column;
+    }
+
+}
